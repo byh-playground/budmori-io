@@ -6,3 +6,5 @@ renderer-current.txt
 scripts/migrate.py
 scripts/*adapter*
 /tests/output/
+.browser-kit/
+_site/
