@@ -519,11 +519,9 @@ async function launch() {
             ),
             dispose: revokeGamekitModules,
         });
-        // Native ES modules are the authored runtime; no generated IIFE or build artifact. The whole game graph
-        // (listed at commit time by GameKit listModuleGraph) is requested in parallel first, so import() below
-        // evaluates from the module map instead of discovering imports one level per round trip.
+        // The runtime manifest names the exact farm module in this document.
         initStage = 'loading-game-modules';
-        const GAME_URL = new URL('./farm-app.js', import.meta.url).href,
+        const GAME_URL = new URL(config.game.file, document.baseURI).href,
             GAME_MODULE_URLS = config.gameModules.map((file) => new URL(file, document.baseURI).href);
         // import() reuses a preloaded module only for the identical URL.
         if (GAME_MODULE_URLS[0] !== GAME_URL) {
@@ -536,7 +534,11 @@ async function launch() {
         await startup.yield();
         globalThis.BloomGameSourceURL = GAME_URL;
         globalThis.BloomGameSourceIntegrity = null;
-        await import(GAME_URL);
+        if (config.game.file !== 'src/farm-app.js') {
+            await globalThis.BloomGameLoader.importGame(GAME_URL);
+        } else {
+            await import('./farm-app.js');
+        }
         initStage = 'verifying-game-init';
         if (!globalThis.BUDMORI) {
             throw new Error('Game script loaded but app initialization did not complete');
@@ -550,6 +552,7 @@ async function launch() {
         } else {
             showStartupFailure(BOOT.startFailed(), fallbackText(error));
         }
+        globalThis.BloomGameLoader?.reportFailure(error);
         recordDiagnostic(error, 'startup-error');
         console.error('Game startup failed at ' + initStage, error);
         showErrorPopup(BOOT.prepareFailed({ message: fallbackText(error) }));

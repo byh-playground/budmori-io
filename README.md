@@ -25,7 +25,7 @@ WebGL을 지원하는 PC·모바일 브라우저에서 싱글 플레이를 제�
 python -m http.server 8000
 ```
 
-브라우저에서 `http://localhost:8000/`을 엽니다. 게임은 별도 번들 없이 원본 HTML과 모듈을 HTTP 서버에서 읽습니다. 개발 검사는 `npm ci` 후 `npm run check`, `npm test`를 사용합니다.
+브라우저에서 `http://localhost:8000/`을 엽니다. 로컬 개발 시 원본 HTML과 모듈을 HTTP 서버에서 읽습니다. 개발 검사는 `npm ci` 후 `npm run check`, `npm test`를 사용합니다.
 
 ## 관련 문서
 
@@ -36,3 +36,14 @@ python -m http.server 8000
 - [개발 지침](AGENTS.md)
 - [이전 README 기록](docs/readme-archive.md)
 - [공통 개발 규칙](https://github.com/byh-playground/bloom-reference)
+
+## 브라우저 배포 검증
+
+PM-016에 따라 Pages는 GameKit v0.69.13로 브라우저 모듈을 묶고 공통 로더를 삽입한 뒤 배포 파일을 검사합니다. 배포 폴더를 새로 준비한 후 검사에 통과한 결과만 게시합니다. 소스 개발 서버에서는 원본 모듈을 직접 실행할 수 있습니다.
+
+로컬에서는 GameKit의 같은 태그에서 `browser-build.mjs`와 `browser-loader.js`를 `.browser-kit/`에 준비한 뒤 아래 명령을 실행합니다.
+
+```sh
+npm install --prefix .browser-kit --ignore-scripts --no-package-lock --no-save esbuild@0.28.2
+npm run build:pages
+```

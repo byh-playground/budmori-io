@@ -3,6 +3,7 @@
     "private": true,
     "type": "module",
     "scripts": {
+        "build:pages": "node scripts/build-pages.mjs",
         "test": "node tests/smoke.e2e.mjs",
         "perf:farm": "node tests/tools/farm-bench.mjs",
         "test:home": "node tests/home-screen.e2e.mjs",
