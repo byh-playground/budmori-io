@@ -3,7 +3,7 @@
 import { SHELL } from './i18n/messages/shell.js';
 import { LOCALE } from './i18n/locale.js';
 
-if (new URLSearchParams(location.search).get('showcaseDemo') !== '1') {
+export function installFarmShowcase(openOnStart) {
     const START_BUTTON = document.getElementById('newGame');
     const LAUNCH = document.createElement('button');
     LAUNCH.type = 'button';
@@ -95,7 +95,7 @@ if (new URLSearchParams(location.search).get('showcaseDemo') !== '1') {
         }
     }
     LAUNCH.addEventListener('click', open);
-    if (window.__BLOOM_SHOWCASE_DEEPLINK) {
-        window.addEventListener('load', open, { once: true });
+    if (openOnStart) {
+        void open();
     }
 }

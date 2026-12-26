@@ -5,10 +5,12 @@ import { isolatedPage } from './save/save-adapter.js';
 import { createStartupLoading, showStartupFailure } from './startup-loading.js';
 import { BOOT } from './i18n/messages/boot.js';
 import { gamekitEntry, loadGamekitModule, revokeGamekitModules, runtimeManifest } from './gamekit-module.js';
+import { installFarmShowcase } from './showcase.js';
 
-// The intro is a public route, not a normal farm state.
-if (new URLSearchParams(location.search).get('showcaseDemo') !== '1' && location.hash === '#/showcase') {
-    window.__BLOOM_SHOWCASE_DEEPLINK = true;
+// Consume the public route before the farm sees it. The GameKit host restores it on open.
+const SHOWCASE_DEMO = new URLSearchParams(location.search).get('showcaseDemo') === '1';
+const OPEN_SHOWCASE = !SHOWCASE_DEMO && location.hash === '#/showcase';
+if (OPEN_SHOWCASE) {
     history.replaceState(null, '', location.pathname + location.search);
 }
 // Game-owned startup integration. Diagnostics start before configuration parsing
@@ -546,6 +548,9 @@ async function launch() {
         started = true;
         initStage = 'ready';
         startup.complete();
+        if (!SHOWCASE_DEMO) {
+            installFarmShowcase(OPEN_SHOWCASE);
+        }
     } catch (error) {
         if (startup) {
             startup.fail(error, fallbackText(error));
