@@ -196,7 +196,7 @@ GameKit pwa 계약(SDK 0.41.2)은 **페이지를 읽을 때(새로고침 포함)
 | `features/`  | 기능 하나의 모델과 표현을 함께 둔 폴더(보스 패턴, 투사체, 성장 등) |
 | `styles/`    | 공통 스타일                                                        |
 
-`bootstrap.js`, `farm-app.js`, `showcase.js`, `version.js`, `vector-sockets.js`는 진입점이라 `src/` 바로 아래에 둡니다.
+`bootstrap.js`, `farm-app.js`, `version.js`, `vector-sockets.js`는 진입점이라 `src/` 바로 아래에 둡니다.
 
 - `src/model/farm-model.js`: 농장, 전방위 자동 AI, 공통 공격 phase, 월드 보스 상태기계·충돌·전투 사건.
 - `src/units/unit-abilities.js`, `src/units/unit-attack-capabilities.js`: 종별 공격 수치·능력 조합 registry와 재사용 공격/패시브 capability.

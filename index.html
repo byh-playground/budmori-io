@@ -33,6 +33,7 @@
                 visibility: hidden;
             }
             /* The shared loader can fail before the first locale or bootstrap module runs. */
+            html:has(#bloom-error-popup:not([hidden])) [data-gamekit-load-error],
             html:has([data-gamekit-load-error]) body[data-startup] .startup-panel {
                 display: none;
             }
@@ -743,6 +744,5 @@
         <!-- Generated bootstrap integrity. -->
         <!-- prettier-ignore -->
         <script type="module" src="./src/bootstrap.js" data-bloom-bootstrap></script>
-        <script type="module" src="./src/showcase.js"></script>
     </body>
 </html>
