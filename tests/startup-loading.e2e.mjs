@@ -278,6 +278,7 @@ try {
         await GUARD_PAGE.goto(`${ORIGIN}/index.html`);
         assert.equal(await GUARD_PAGE.locator('#newGame').isVisible(), false);
         assert.equal(await GUARD_PAGE.locator('#bloom-loading-retry').getAttribute('href'), '');
+        assert.ok((await GUARD_PAGE.locator('#bloom-loading-retry').innerText()).trim());
         const RELOAD = GUARD_PAGE.waitForRequest((request) => request.isNavigationRequest());
         await GUARD_PAGE.locator('#bloom-loading-retry').click();
         await RELOAD;
